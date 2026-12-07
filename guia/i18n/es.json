@@ -238,5 +238,18 @@
 "ce1d4d6b2c7acf3c": "Es la IA la que lee el kit, llena los gráficos y los arma. El kit en sí es gratis.",
 "9be1bd0f7d09ab34": "Es para ti si…",
 "d389361edf3de0a4": "¿Es técnico?",
-"15ad5a0bdddb89a2": "Es un kit para que tu IA lo use. Tú conversas; ella opera."
+"15ad5a0bdddb89a2": "Es un kit para que tu IA lo use. Tú conversas; ella opera.",
+"669643f3cd0741ea": ". Para construir todo desde cero, paso a paso, consulta el",
+"59d2ed966758020c": "Primero, la IA transcribe lo que dices en tu propia computadora (e instala el transcriptor, si falta). Con la transcripción, el cortador quita tres cosas: el silencio, la frase en la que dijiste \"me equivoqué\", \"otra vez\" o \"corta eso\" (junto con la toma anterior) y la toma repetida, quedándose con la última. Al final, muestra lo que se quitó y por qué.",
+"915d6b722141c227": "La IA trabaja por internet, y las fuentes de los gráficos también vienen de ahí.",
+"8bbf1d7fa5c7abf3": "Cuéntanos en el",
+"578daa840ec9dcb7": "Internet.",
+"6489f11ddd3b445d": "Medido el 07/12/2026, en una computadora de escritorio potente.",
+"0b3de7174e6dd19a": "Medición en una computadora de escritorio potente (20 núcleos de procesamiento), con el renderizador del kit. En la prueba controlada del cortador, se quitaron la frase \"me equivoqué, otra vez\" y la toma anterior; quedó la última toma.",
+"5d40c69542e8e9b8": "alta definición (1920×1080)",
+"d645cd430af803bf": "y mira otros kits gratis en",
+"2a8a908a5e667b5f": "grupo de INEMA en Telegram",
+"f11c7d5d1ee207cf": "manual técnico (README)",
+"e59ac348741759e2": "guion de construcción (playbook)",
+"d4526a833c12f225": "es el nombre que se le da a un gráfico animado en video. Los programas del kit se ejecutan en tu computadora; la IA responde por internet, a través de tu suscripción, y pide permiso antes de hacer cambios."
 }

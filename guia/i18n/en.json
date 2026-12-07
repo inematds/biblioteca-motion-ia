@@ -238,5 +238,18 @@
 "ce1d4d6b2c7acf3c": "It's the AI that reads the kit, fills in the graphics and assembles everything. The kit itself is free.",
 "9be1bd0f7d09ab34": "It's for you if…",
 "d389361edf3de0a4": "Is it technical?",
-"15ad5a0bdddb89a2": "It's a kit for your AI to use. You talk; it operates."
+"15ad5a0bdddb89a2": "It's a kit for your AI to use. You talk; it operates.",
+"669643f3cd0741ea": ". To build everything from scratch, step by step, see the",
+"59d2ed966758020c": "The AI first transcribes your speech on your own computer (and installs the transcriber if it's missing). With the transcript, the cutter removes three things: silence, the sentence where you said \"I messed up\", \"again\" or \"cut that\" (along with the previous take), and the repeated take, keeping the last one. At the end, it shows what was removed and why.",
+"915d6b722141c227": "The AI works over the internet, and the fonts for the graphics also come from there.",
+"8bbf1d7fa5c7abf3": "Tell us in the",
+"578daa840ec9dcb7": "Internet.",
+"6489f11ddd3b445d": "Measured on 12/07/2026, on a powerful desktop computer.",
+"0b3de7174e6dd19a": "Measured on a powerful desktop computer (20 processing cores), with the kit's renderer. In the cutter's controlled test, the sentence \"I messed up, again\" and the previous take were removed; the last take was kept.",
+"5d40c69542e8e9b8": "high definition (1920×1080)",
+"d645cd430af803bf": "and check out other free kits at",
+"2a8a908a5e667b5f": "INEMA group on Telegram",
+"f11c7d5d1ee207cf": "technical manual (README)",
+"e59ac348741759e2": "build guide (playbook)",
+"d4526a833c12f225": "is the name given to animated graphics in video. The kit's programs run on your computer; the AI responds over the internet, through your subscription, and asks permission before making changes."
 }
