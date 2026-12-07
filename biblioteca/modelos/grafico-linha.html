@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gráfico de linha</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.gr{position:relative;height:640px;margin-top:20px}svg{width:100%;height:100%;overflow:visible}.ln{fill:none;stroke:var(--acento);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.ar{fill:color-mix(in srgb,var(--acento) 18%,transparent)}.ei{stroke:var(--suave);stroke-width:2;opacity:.5}.rt{fill:var(--suave);font:600 28px var(--fonte-texto)}.pt{fill:var(--tinta)}.vl{fill:var(--tinta);font:800 56px var(--fonte-titulo)}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 5,
+  dados: { titulo: "Tempo de edição por vídeo", rotulos: ["1º", "2º", "3º", "4º", "5º", "6º"], valores: [240, 150, 90, 45, 20, 8], unidade: "min" },
+  montar(r, d) { this.t = r.appendChild(M.h("div", "titulo", d.titulo)); this.t.style.fontSize = "72px"; const G = r.appendChild(M.h("div", "gr"));
+    const W = 1680, H = 560, n = d.valores.length, max = Math.max(...d.valores); const xs = d.valores.map((_, i) => 40 + i * (W - 80) / (n - 1)), ys = d.valores.map(v => H - (v / max) * (H - 60));
+    const pts = xs.map((x, i) => `${x},${ys[i]}`).join(" "); let s = `<line class=ei x1=0 y1=${H} x2=${W} y2=${H} />`;
+    s += `<polygon class=ar points="${xs[0]},${H} ${pts} ${xs[n - 1]},${H}"/><polyline class=ln points="${pts}"/>`;
+    d.rotulos.forEach((r, i) => s += `<text class=rt x=${xs[i]} y=${H + 50} text-anchor=middle>${r}</text>`);
+    s += `<circle class=pt r=16 cx=${xs[n - 1]} cy=${ys[n - 1]} /><text class=vl x=${xs[n - 1] - 30} y=${ys[n - 1] - 40} text-anchor=end>${d.valores[n - 1]} ${d.unidade}</text>`;
+    G.innerHTML = `<svg viewBox="0 0 ${W} ${H + 70}">${s}</svg>`; this.ln = G.querySelector(".ln"); this.L = Math.ceil(this.ln.getTotalLength()) + 2; this.ln.style.strokeDasharray = this.L;
+    this.ar = G.querySelector(".ar"); this.fim = [G.querySelector(".pt"), G.querySelector(".vl")]; },
+  quadro(t) { M.entra(this.t, t, 0, .5); this.ln.style.strokeDashoffset = this.L * (1 - M.easeInOut(M.prog(t, .5, 2.2))); this.ar.style.opacity = M.prog(t, 1.5, 1.2); this.fim.forEach(e => e.style.opacity = M.prog(t, 2.7, .4)); }
+};
+</script></body></html>

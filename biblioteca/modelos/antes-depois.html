@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Antes e depois</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.linha{margin-top:56px}.cartao h3{font:800 54px var(--fonte-titulo);margin-bottom:30px}.li{font-size:38px;padding:16px 0;display:flex;gap:22px;align-items:center}
+.ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:30px;flex:none}.ruim .ic{background:var(--ruim);color:#fff}.bom .ic{background:var(--bom);color:#fff}
+.ruim{opacity:.85}.ruim .li span{text-decoration-color:var(--ruim)}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 5.5,
+  dados: { titulo: "Jeito antigo × jeito novo", antigo: ["Corta no olho, quadro a quadro", "Procura imagem por horas", "Cada vídeo começa do zero"], novo: ["A IA corta pela fala", "Biblioteca de gráficos pronta", "O seu estilo vira uma skill"], nomeAntigo: "Antes", nomeNovo: "Agora" },
+  montar(r, d) { this.t = r.appendChild(M.h("div", "titulo", d.titulo)); this.t.style.fontSize = "76px"; const L = r.appendChild(M.h("div", "linha"));
+    const col = (nome, itens, cls, ic) => { const c = L.appendChild(M.h("div", "col cartao " + cls)); c.appendChild(M.h("h3", "", nome)); return [c, itens.map(x => c.appendChild(M.h("div", "li", `<div class=ic>${ic}</div><span>${x}</span>`)))]; };
+    [this.ca, this.a] = col(d.nomeAntigo, d.antigo, "ruim", "✕"); [this.cb, this.b] = col(d.nomeNovo, d.novo, "bom", "✓"); },
+  quadro(t) { M.entra(this.t, t, 0, .5); M.entra(this.ca, t, .4, .5); this.a.forEach((e, i) => M.entra(e, t, .7 + i * .3, .4));
+    M.entra(this.cb, t, 2, .5); this.b.forEach((e, i) => M.entra(e, t, 2.3 + i * .3, .4)); }
+};
+</script></body></html>

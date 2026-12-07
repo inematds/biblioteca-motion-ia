@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Mito e fato</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.cena{align-items:center}.cx{width:1300px;min-height:520px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.tag{align-self:center}.fr{font:800 74px/1.15 var(--fonte-titulo)}.ruimtag{background:var(--ruim);color:#fff}.ris{position:absolute;left:8%;right:8%;top:52%;height:10px;background:var(--ruim);border-radius:9px;transform-origin:left}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 5.5,
+  dados: { mito: "Precisa saber editar para fazer vídeo bom", fato: "Precisa saber o que quer. A IA testa as opções e você escolhe." },
+  montar(r, d) { const c = this.c = r.appendChild(M.h("div", "cx cartao")); this.tg = c.appendChild(M.h("div", "pilula tag ruimtag", "MITO"));
+    this.f = c.appendChild(M.h("div", "fr", d.mito)); this.ris = c.appendChild(M.h("div", "ris")); this.d = d; },
+  quadro(t, d) { M.escala(this.c, t, 0, .6); const vira = t >= 2.6;
+    this.ris.style.transform = `scaleX(${vira ? 0 : M.easeOut(M.prog(t, 1.6, .6))})`;
+    this.tg.textContent = vira ? "FATO" : "MITO"; this.tg.className = "pilula tag" + (vira ? "" : " ruimtag"); this.f.textContent = vira ? d.fato : d.mito;
+    const p = M.prog(t, 2.4, .4); const s = p < .5 ? 1 - p * 2 : (p - .5) * 2; this.c.style.transform = `scaleY(${t > 2.4 && t < 2.8 ? Math.max(.02, s) : 1})`; if (vira) M.entra(this.f, t, 2.7, .5, 20); }
+};
+</script></body></html>

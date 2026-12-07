@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Linha do tempo</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.tl{position:relative;margin-top:120px;height:360px}.eixo{position:absolute;left:0;right:0;top:60px;height:8px;border-radius:4px;background:var(--acento);transform-origin:left}
+.pt{position:absolute;top:0;width:300px;margin-left:-150px;text-align:center}.pt .b{width:40px;height:40px;border-radius:50%;background:var(--tinta);border:8px solid var(--acento);margin:44px auto 26px}
+.pt .an{font:800 48px var(--fonte-titulo);color:var(--acento)}body[data-claro="sim"] .pt .an{color:var(--tinta)}.pt .tx{font-size:30px;color:var(--suave);margin-top:8px}.pt .an{position:absolute;top:-60px;left:0;right:0}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 5,
+  dados: { titulo: "Como a edição mudou", marcos: [["Ontem", "ilha de edição, horas por minuto"], ["Hoje", "a IA corta pela transcrição"], ["Agora", "gráficos no seu estilo, sob pedido"], ["Próximo", "o vídeo sai enquanto você toma café"]] },
+  montar(r, d) { this.t = r.appendChild(M.h("div", "titulo", d.titulo)); this.t.style.fontSize = "76px"; const T = r.appendChild(M.h("div", "tl")); this.e = T.appendChild(M.h("div", "eixo"));
+    const n = d.marcos.length; this.ps = d.marcos.map(([a, b], i) => { const p = T.appendChild(M.h("div", "pt", `<div class=an>${a}</div><div class=b></div><div class=tx>${b}</div>`)); p.style.left = (8 + i * (84 / (n - 1))) + "%"; return p; }); },
+  quadro(t) { M.entra(this.t, t, 0, .5); this.e.style.transform = `scaleX(${M.easeInOut(M.prog(t, .4, 2.4))})`; this.ps.forEach((p, i) => M.escala(p, t, .6 + i * .65, .5)); }
+};
+</script></body></html>

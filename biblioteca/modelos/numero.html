@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Número grande</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.cena{align-items:center;text-align:center}.n{font-family:var(--fonte-titulo);font-weight:800;font-size:300px;line-height:1;color:var(--acento);font-variant-numeric:tabular-nums}
+body[data-claro="sim"] .n{color:var(--tinta)}.u{font:700 64px var(--fonte-titulo);margin-left:16px;color:var(--tinta)}.sub{margin-top:30px}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 4,
+  dados: { rotulo: "Por mês", numero: 312, casas: 0, unidade: "horas", sub: "economizadas quando a edição vira sistema" },
+  montar(r, d) {
+    this.a = r.appendChild(M.h("div", "rotulo", d.rotulo));
+    const l = r.appendChild(M.h("div")); this.l = l;
+    this.n = l.appendChild(M.h("span", "n", "0")); this.u = l.appendChild(M.h("span", "u", d.unidade));
+    this.c = r.appendChild(M.h("div", "sub", d.sub));
+  },
+  quadro(t, d) { M.entra(this.a, t, 0, .4); M.escala(this.l, t, .2, .6); this.n.textContent = M.contar(t, .2, 1.8, 0, d.numero, d.casas); M.entra(this.c, t, 1.6, .6); }
+};
+</script></body></html>

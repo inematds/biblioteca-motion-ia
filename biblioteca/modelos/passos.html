@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Passos numerados</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.ps{margin-top:54px;display:flex;flex-direction:column;gap:26px}.p{display:flex;gap:34px;align-items:center}.nn{width:96px;height:96px;border-radius:24px;background:var(--acento);color:var(--acentoTinta);font:800 52px var(--fonte-titulo);display:grid;place-items:center;flex:none}
+.p div:last-child{font-size:44px}.p small{display:block;color:var(--suave);font-size:30px;margin-top:6px}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 5,
+  dados: { titulo: "O método em 4 passos", passos: [["Monte a biblioteca", "gráficos em HTML no seu estilo"], ["Corte pela fala", "silêncio, erro e repetição saem"], ["Encaixe os gráficos", "a IA escolhe o certo para cada frase"], ["Vire uma skill", "o próximo vídeo sai sozinho"]] },
+  montar(r, d) { this.t = r.appendChild(M.h("div", "titulo", d.titulo)); this.t.style.fontSize = "76px"; const P = r.appendChild(M.h("div", "ps"));
+    this.ps = d.passos.map(([a, b], i) => P.appendChild(M.h("div", "p", `<div class=nn>${i + 1}</div><div>${a}<small>${b}</small></div>`))); },
+  quadro(t) { M.entra(this.t, t, 0, .5); this.ps.forEach((p, i) => { M.entra(p, t, .5 + i * .6, .5); p.style.transform += ` translateX(${(1 - M.easeOut(M.prog(t, .5 + i * .6, .5))) * -40}px)`; }); }
+};
+</script></body></html>

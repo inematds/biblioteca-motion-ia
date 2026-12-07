@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Pedido digitado</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.cena{align-items:center}.term{width:1500px;border-radius:24px;background:#0b0d12;color:#e5e7eb;box-shadow:0 40px 90px -40px #000;overflow:hidden}
+.bar{display:flex;gap:12px;padding:20px 26px;background:#151922}.bar i{width:18px;height:18px;border-radius:50%;background:#3b3f4a}.bar i:first-child{background:#ef4444}.bar i:nth-child(2){background:#f59e0b}.bar i:nth-child(3){background:#22c55e}
+.cx{padding:40px 50px;font:500 36px/1.5 "JetBrains Mono",ui-monospace,monospace;min-height:420px;white-space:pre-wrap}.cx b{color:var(--acento)}.cur{display:inline-block;width:20px;height:40px;background:var(--acento);vertical-align:-6px;margin-left:4px}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 6,
+  dados: { prompt: "Use a biblioteca de gráficos e edite a abertura do meu vídeo: corte erros e repetições, e coloque um gráfico em cada ideia importante." },
+  montar(r, d) { const T = r.appendChild(M.h("div", "term")); T.appendChild(M.h("div", "bar", "<i></i><i></i><i></i>")); this.cx = T.appendChild(M.h("div", "cx")); this.T = T; },
+  quadro(t, d) { M.escala(this.T, t, 0, .5); const txt = M.digitar(d.prompt, t, .6, 32); const pisca = Math.floor(t * 2.2) % 2 === 0;
+    this.cx.innerHTML = "<b>›</b> " + txt.replace(/</g, "&lt;") + (pisca || txt.length < d.prompt.length ? "<span class=cur></span>" : ""); }
+};
+</script></body></html>

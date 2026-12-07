@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Frase em destaque</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.cena{align-items:center;text-align:center}.as{font:800 260px/0.6 var(--fonte-titulo);color:var(--acento);height:140px}body[data-claro="sim"] .as{color:var(--tinta)}.q{font:700 78px/1.2 var(--fonte-titulo);max-width:1500px}.au{margin-top:40px;font-size:34px;color:var(--suave)}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 4.5,
+  dados: { frase: "Gerar ideias é caro para a gente. <span class=destaque>Escolher é barato.</span>", autor: "por isso a IA cria 30 opções e você escolhe uma" },
+  montar(r, d) { this.a = r.appendChild(M.h("div", "as", "“")); this.q = r.appendChild(M.h("div", "q", d.frase)); this.u = r.appendChild(M.h("div", "au", d.autor)); },
+  quadro(t) { M.escala(this.a, t, 0, .5); M.entra(this.q, t, .3, .8, 40); M.entra(this.u, t, 1.6, .5); }
+};
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Régua de nível</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.cena{align-items:center}.sl{width:1400px;margin-top:80px}.tr{position:relative;height:30px;border-radius:15px;background:linear-gradient(90deg,color-mix(in srgb,var(--suave) 25%,transparent),var(--acento))}
+.bo{position:absolute;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--tinta);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ex{display:flex;justify-content:space-between;font:700 40px var(--fonte-titulo);margin-top:40px;color:var(--suave)}.val{text-align:center;font:800 64px var(--fonte-titulo);margin-top:30px}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 4.5,
+  dados: { titulo: "Quanto esforço você coloca", min: "Pouco", max: "Máximo", alvo: .72, valor: "Alto: o público percebe" },
+  montar(r, d) { this.t = r.appendChild(M.h("div", "titulo", d.titulo)); this.t.style.fontSize = "76px"; this.t.style.textAlign = "center"; const S = r.appendChild(M.h("div", "sl cartao"));
+    const tr = S.appendChild(M.h("div", "tr")); this.b = tr.appendChild(M.h("div", "bo")); S.appendChild(M.h("div", "ex", `<span>${d.min}</span><span>${d.max}</span>`)); this.v = S.appendChild(M.h("div", "val", d.valor)); this.S = S; },
+  quadro(t, d) { M.entra(this.t, t, 0, .5); M.entra(this.S, t, .3, .5); const p = M.easeInOut(M.prog(t, .9, 1.6)); const pos = t < 2.5 ? M.lerp(.1, .95, p) : M.lerp(.95, d.alvo, M.easeOut(M.prog(t, 2.5, .6))); this.b.style.left = (pos * 100) + "%"; M.entra(this.v, t, 3, .5); }
+};
+</script></body></html>

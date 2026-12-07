@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Título com destaque</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.cena{align-items:flex-start}.titulo{font-size:118px;max-width:1500px}.sub{max-width:1300px}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 4,
+  dados: { rotulo: "Edição com IA", titulo: "Você grava. <span class=destaque>A IA edita.</span>", sub: "Cortes, gráficos e montagem a partir da sua fala." },
+  montar(r, d) {
+    this.a = r.appendChild(M.h("div", "rotulo", d.rotulo));
+    this.b = r.appendChild(M.h("div", "titulo", d.titulo)); this.b.style.marginTop = "26px";
+    this.c = r.appendChild(M.h("div", "sub", d.sub));
+  },
+  quadro(t) { M.entra(this.a, t, 0.1, 0.5); M.entra(this.b, t, 0.35, 0.7, 50); M.entra(this.c, t, 0.9, 0.6); }
+};
+</script></body></html>

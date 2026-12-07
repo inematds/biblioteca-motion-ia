@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Barras em ranking</title>
+<link rel="stylesheet" href="../estilo.css"><script src="../estilo.js"></script><script src="../motor.js"></script>
+<style>
+.lista{margin-top:50px;display:flex;flex-direction:column;gap:30px}.it{display:grid;grid-template-columns:420px 1fr 170px;align-items:center;gap:30px;font-size:38px}
+.tr{height:54px;border-radius:14px;background:color-mix(in srgb,var(--suave) 18%,transparent);overflow:hidden}.fi{height:100%;width:0;background:var(--acento);border-radius:14px}
+.v{font:800 46px var(--fonte-titulo);text-align:right;font-variant-numeric:tabular-nums}.it:not(:first-child) .fi{background:color-mix(in srgb,var(--acento) 55%,var(--bg2))}
+</style></head>
+<body><div id="palco"><div class="cena"></div></div>
+<script>
+window.MODELO = {
+  duracao: 5,
+  dados: { titulo: "Onde vai o tempo da edição", unidade: "min", itens: [["Cortar erros e pausas", 95], ["Procurar imagens de apoio", 70], ["Montar gráficos", 60], ["Legenda", 30], ["Exportar", 15]] },
+  montar(r, d) {
+    this.t = r.appendChild(M.h("div", "titulo", d.titulo)); this.t.style.fontSize = "76px";
+    const L = r.appendChild(M.h("div", "lista cartao")); const max = Math.max(...d.itens.map(i => i[1]));
+    this.its = d.itens.map(([nome, v]) => { const it = L.appendChild(M.h("div", "it")); it.appendChild(M.h("div", "", nome));
+      const tr = it.appendChild(M.h("div", "tr")); const fi = tr.appendChild(M.h("div", "fi")); const vv = it.appendChild(M.h("div", "v", "0"));
+      return { it, fi, vv, v, p: v / max }; });
+  },
+  quadro(t, d) { M.entra(this.t, t, 0, .5);
+    this.its.forEach((o, i) => { const ini = .5 + i * .3; M.entra(o.it, t, ini, .4);
+      const p = M.easeOut(M.prog(t, ini + .2, 1.1)); o.fi.style.width = (o.p * p * 100) + "%"; o.vv.textContent = Math.round(o.v * p) + " " + d.unidade; }); }
+};
+</script></body></html>
