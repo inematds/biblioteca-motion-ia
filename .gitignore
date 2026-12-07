@@ -3,3 +3,9 @@ previa/
 *.mp4
 node_modules/
 __pycache__/
+guia/gera/vista/
+guia/gera/*.out
+guia/gera/*.log
+guia/gera/porta
+!guia/assets/*.mp4
+guia/gera/*.err

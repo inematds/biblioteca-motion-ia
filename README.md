@@ -2,6 +2,22 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
+[![Biblioteca de motion com IA: você grava, a IA edita no seu estilo](guia/assets/banner.jpg)](https://inematds.github.io/biblioteca-motion-ia/guia/)
+
+## O que é
+
+Você quer vídeos com gráficos animados que tenham a sua cara, sem passar a noite editando. Este kit gratuito é para
+quem grava vídeo, dá aula ou edita para outras pessoas: traz uma biblioteca de 13 gráficos animados feitos como
+página da web (que a IA sabe preencher), uma aba de estilos para você escolher o seu visual, o renderizador que
+transforma tudo em vídeo e um cortador que tira pausas e erros da gravação. Para usar, basta um computador e a
+assinatura do Claude ou do Codex: você cola um pedido e a IA faz o resto, pedindo licença antes de mexer.
+
+## 📖 Guia de uso
+
+Guia completo (landing + passo a passo): **https://inematds.github.io/biblioteca-motion-ia/guia/** ·
+quer ver sem instalar? [abra a aba de estilos](https://inematds.github.io/biblioteca-motion-ia/estilos.html) ·
+construir do zero: [PLAYBOOK.md](PLAYBOOK.md)
+
 Você grava falando. A IA corta, escolhe o gráfico certo para cada ideia e monta, **no seu estilo**.
 O segredo não é um programa de edição: é uma **biblioteca de gráficos animados em HTML** que a IA sabe ler,
 preencher e renderizar. Este kit traz a biblioteca pronta (13 modelos), uma **aba de estilos** para você
