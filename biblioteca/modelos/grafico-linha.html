@@ -9,7 +9,7 @@
 <script>
 window.MODELO = {
   duracao: 5,
-  dados: { titulo: "Tempo de edição por vídeo", rotulos: ["1º", "2º", "3º", "4º", "5º", "6º"], valores: [240, 150, 90, 45, 20, 8], unidade: "min" },
+  dados: { titulo: "Tempo por vídeo (exemplo)", rotulos: ["1º", "2º", "3º", "4º", "5º", "6º"], valores: [240, 150, 90, 45, 20, 8], unidade: "min" },
   montar(r, d) { this.t = r.appendChild(M.h("div", "titulo", d.titulo)); this.t.style.fontSize = "72px"; const G = r.appendChild(M.h("div", "gr"));
     const W = 1680, H = 560, n = d.valores.length, max = Math.max(...d.valores); const xs = d.valores.map((_, i) => 40 + i * (W - 80) / (n - 1)), ys = d.valores.map(v => H - (v / max) * (H - 60));
     const pts = xs.map((x, i) => `${x},${ys[i]}`).join(" "); let s = `<line class=ei x1=0 y1=${H} x2=${W} y2=${H} />`;

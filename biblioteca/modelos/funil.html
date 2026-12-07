@@ -9,7 +9,7 @@
 <script>
 window.MODELO = {
   duracao: 5,
-  dados: { titulo: "Do bruto ao que fica", etapas: [["Minutos gravados", "60"], ["Sem pausas", "41"], ["Sem erros e repetições", "33"], ["No vídeo final", "12"]] },
+  dados: { titulo: "Do bruto ao que fica (exemplo)", etapas: [["Minutos gravados", "60"], ["Sem pausas", "41"], ["Sem erros e repetições", "33"], ["No vídeo final", "12"]] },
   montar(r, d) { this.t = r.appendChild(M.h("div", "titulo", d.titulo)); this.t.style.fontSize = "76px"; const F = r.appendChild(M.h("div", "f"));
     const n = d.etapas.length; this.es = d.etapas.map(([a, b], i) => { const e = F.appendChild(M.h("div", "e", `<span>${a}</span><b>${b}</b>`)); e.dataset.w = 1500 - i * (700 / (n - 1)); e.style.filter = `brightness(${1 - i * .12})`; return e; }); },
   quadro(t) { M.entra(this.t, t, 0, .5); this.es.forEach((e, i) => { const p = M.easeOut(M.prog(t, .5 + i * .55, .6)); e.style.width = (e.dataset.w * (.5 + .5 * p)) + "px"; e.style.opacity = p; }); }
