@@ -186,13 +186,13 @@ novo (passo 2, item 6). O botão "Copiar meu estilo" entrega a linha do `estilo.
 Conferência: abra `estilos.html`, troque a paleta → todos os gráficos mudam juntos. Clique em "Copiar meu estilo",
 cole em `biblioteca/estilo.js` e rode a prévia do passo 6 → os PNG saem no estilo novo.
 
-### Passo 8 — O cortador · 🤖 IA (ou copie `ferramentas/cortar.py`, 141 linhas)
+### Passo 8 — O cortador · 🤖 IA (ou copie `ferramentas/cortar.py`, 146 linhas)
 
 Prompt:
 ```text
 Crie ferramentas/cortar.py (Python, só ffmpeg/ffprobe). Uso: cortar.py bruto.mp4 --saida cortado.mp4 [--legenda bruto.srt]
 [--silencio -35] [--min-pausa 0.45] [--folga 0.12] [--so-plano]. (1) silencedetect marca as pausas; cada trecho com fala
-vira um pedaço, com folga antes e depois. (2) Pela legenda: a frase com "errei", "de novo", "corta isso", "vou repetir"
+vira um pedaço, com folga antes e depois. (2) Pela legenda: a frase com "errei", "de novo", "corta isso", "vou repetir" (ou "I messed up", "again", "cut that", "me equivoqué", "otra vez", "corta eso"; comparadas como palavras inteiras, então "against" não conta)
 sai, junto com a frase anterior. (3) Se duas frases seguidas começam com as mesmas 4 palavras, fica a última.
 Ignore blocos de legenda menores que 0,3 s e frases repetidas (legenda automática "rolante").
 Grave <saida>.cortes.json com o que ficou, o que saiu e por quê, e renderize com trim/atrim + concat.

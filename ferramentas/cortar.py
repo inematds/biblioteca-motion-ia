@@ -9,6 +9,7 @@ Como decide (as regras que a IA aplicaria, escritas em código):
   1. Silêncio: o ffmpeg (silencedetect) marca onde o som cai abaixo de --silencio dB por mais de --min-pausa s.
      Cada trecho com fala vira um pedaço (com --folga s antes e depois, para não comer sílaba).
   2. Erro marcado (precisa de --legenda): a frase que tem "errei", "de novo", "corta isso", "vou repetir"
+     (ou, em inglês e espanhol, "I messed up", "again", "cut that", "me equivoqué", "otra vez", "corta eso…")
      sai inteira, e a frase anterior também (é a tomada que deu errado).
   3. Tomada repetida (precisa de --legenda): se uma frase começa com as mesmas 4 palavras da seguinte,
      fica só a última (a tomada boa costuma ser a última).
@@ -18,7 +19,10 @@ Só usa ffmpeg/ffprobe. A legenda (SRT) pode vir de qualquer transcritor (Whispe
 import argparse, json, re, subprocess, sys, time
 from pathlib import Path
 
-MARCAS = ["errei", "de novo", "corta isso", "vou repetir", "começa de novo", "deixa eu repetir"]
+# frases que marcam erro, em português, inglês e espanhol (comparadas como palavras inteiras)
+MARCAS = ["errei", "de novo", "corta isso", "vou repetir", "começa de novo", "deixa eu repetir",
+          "i messed up", "messed up", "again", "cut that", "let me redo", "start over",
+          "me equivoqué", "me equivoque", "otra vez", "de nuevo", "corta eso", "lo repito"]
 
 
 def duracao(arq):
@@ -88,7 +92,8 @@ def main():
             fr.append(f)
         for i, f in enumerate(fr):
             t = f["texto"].lower()
-            if any(m in t for m in MARCAS):
+            tt = " " + " ".join(palavras(t)) + " "
+            if any(" " + m + " " in tt for m in MARCAS):
                 fora.append((f["ini"], f["fim"])); motivos.append({"de": f["ini"], "ate": f["fim"], "motivo": "erro marcado", "texto": f["texto"]})
                 if i > 0:
                     fora.append((fr[i - 1]["ini"], fr[i - 1]["fim"])); motivos.append({"de": fr[i - 1]["ini"], "ate": fr[i - 1]["fim"], "motivo": "tomada antes do erro", "texto": fr[i - 1]["texto"]})

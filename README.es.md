@@ -61,7 +61,7 @@ biblioteca/
                              linha-tempo, arvore, regua, prompt, citacao, grafico-linha
 ferramentas/
   renderizar.mjs             HTML → MP4 1920x1080, quadro a quadro, em paralelo (ou --previa em PNG)
-  cortar.py                  tira silêncio, frase de erro ("errei", "de novo") e tomada repetida
+  cortar.py                  quita silencio, la frase de error ("errei", "me equivoqué", "otra vez"…) y la toma repetida
 prompts/  docs/
 ```
 
