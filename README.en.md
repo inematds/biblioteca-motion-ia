@@ -78,6 +78,14 @@ or, at render time, `--dados dados.json`.
 | the same 13, 8 in parallel | 44.0 s (worse: more isn't always better, which is why we measure) |
 | cutter, controlled test | the phrase "errei, de novo" and the previous take were removed; the last take was kept |
 
+## How much it costs
+
+The guide and the kit are free. You need a computer and a Claude or Codex subscription; check the price on the official website. The kit doesn't use a paid API: the AI uses up your plan's limit, and cutting and rendering the videos on your computer has no usage charges.
+
+- **🧠 AI:** Recreates styles, creates new graphics, fills in the text, assembles the video and saves the method. All of this uses up your plan's limit.
+- **⚙️ Software, no AI:** The styles tab, the cutter and the renderer run on your computer, without using AI. The suggested transcription is also local.
+- **🔌 External service:** No paid API. The fonts come from Google Fonts, with no key in the kit. Rendering the videos in the cloud or on a rented server is optional and paid.
+
 ## What’s in the kit
 
 This kit helps you add animated graphics that look like you to your videos and cut pauses and mistakes you flag out loud, with help from the AI you already use. Here’s what you get:

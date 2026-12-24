@@ -78,6 +78,14 @@ o, en el render, `--dados dados.json`.
 | las mismas 13, 8 en paralelo | 44,0 s (empeoró: más no siempre es mejor, por eso se mide) |
 | recortador, prueba controlada | se eliminaron la frase "errei, de novo" y la toma anterior; quedó la última toma |
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Necesitas una computadora y la suscripción de Claude o de Codex; revisa el precio en el sitio oficial. El kit no usa API de pago: la IA gasta el límite de tu plan, y cortar y generar los videos en tu computadora no tiene cobro por uso.
+
+- **🧠 IA:** Recrea estilos, crea gráficos nuevos, llena los textos, arma el video y guarda el método. Todo eso gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** La pestaña de estilos, el cortador y el renderizador se ejecutan en tu computadora, sin gastar IA. La transcripción sugerida también es local.
+- **🔌 Servicio externo:** Ninguna API de pago. Las fuentes vienen de Google Fonts, sin clave en el kit. Generar los videos en la nube o en un servidor alquilado es opcional y de pago.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a poner gráficos animados que tengan tu sello en tus videos y a quitar las pausas y los errores que señalaste al hablar, con la ayuda de la IA que ya usas. Para eso, recibes lo siguiente:

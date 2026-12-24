@@ -78,6 +78,14 @@ ou, no render, `--dados dados.json`.
 | os mesmos 13, 8 em paralelo | 44,0 s (piorou: mais nem sempre é melhor, por isso se mede) |
 | cortador, teste controlado | saíram a frase "errei, de novo" e a tomada anterior; ficou a última tomada |
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você precisa de um computador e da assinatura do Claude ou do Codex; confira o preço no site oficial. O kit não usa API paga: a IA gasta o limite do seu plano, e cortar e gerar os vídeos no seu computador não tem cobrança por uso.
+
+- **🧠 IA:** Recria estilos, cria gráficos novos, preenche os textos, monta o vídeo e guarda o método. Tudo isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** A aba de estilos, o cortador e o renderizador rodam no seu computador, sem gastar IA. A transcrição sugerida também é local.
+- **🔌 Serviço externo:** Nenhuma API paga. As fontes vêm do Google Fonts, sem chave no kit. Gerar os vídeos na nuvem ou em servidor alugado é opcional e pago.
+
 ## O que vem no kit
 
 Este kit serve para você colocar gráficos animados com a sua cara nos vídeos e tirar pausas e erros que você avisou na fala, com a ajuda da IA que você já usa. Para isso, você recebe:
