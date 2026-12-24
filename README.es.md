@@ -78,6 +78,25 @@ o, en el render, `--dados dados.json`.
 | las mismas 13, 8 en paralelo | 44,0 s (empeoró: más no siempre es mejor, por eso se mide) |
 | recortador, prueba controlada | se eliminaron la frase "errei, de novo" y la toma anterior; quedó la última toma |
 
+## Qué incluye el kit
+
+Este kit te ayuda a poner gráficos animados que tengan tu sello en tus videos y a quitar las pausas y los errores que señalaste al hablar, con la ayuda de la IA que ya usas. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[13 gráficos animados](biblioteca/modelos)**: muestran números, barras, pasos, líneas de tiempo, comparaciones de antes y después y más, con tus propios textos en lugar de los ejemplos.
+- **[Pestaña de estilos](estilos.html)**: cambia el color, el fondo, la tarjeta y la fuente de todos los gráficos al mismo tiempo y copia tu elección para que la pegues en el kit.
+- **[Motor de los gráficos](biblioteca/motor.js)**: calcula cada instante de la animación y aplica tu estilo y tus datos a todos los modelos.
+- **[Renderizador](ferramentas/renderizar.mjs)**: convierte los gráficos en videos Full HD, varios al mismo tiempo, o genera imágenes para que los revises. Usa Node y ffmpeg.
+- **[Cortador de grabaciones](ferramentas/cortar.py)**: quita las pausas y, si hay subtítulos, los fragmentos que marcaste con «me equivoqué» y algunas repeticiones. No detecta otros errores. Usa Python y ffmpeg.
+- **[6 pedidos listos para la IA](prompts)**: guían a la IA para recrear un estilo, probar variantes, crear más gráficos, editar el video, guardar el método y ahorrar tiempo.
+
+**Qué más incluye**
+
+- **[Manual para armar el kit (en portugués)](PLAYBOOK.md)**: te enseña a armar el kit desde una carpeta vacía, con pedidos para la IA, pruebas para revisar que todo funcione y una lista de errores comunes.
+- **[Dónde generar los videos (en portugués)](docs/ONDE-RENDERIZAR.md)**: compara tres opciones, tu computadora, un servicio en la nube que cobra por segundo y un servidor alquilado, e incluye un pedido para que la IA estime los costos.
+- **[Cómo dedicarte a la edición (en portugués)](docs/GANHAR-DINHEIRO.md)**: presenta tres formas de trabajar en edición y explica cuáles suelen sostenerse con el tiempo, sin prometer ingresos.
+
 ## Instalación técnica
 
 - Node 18+ y Playwright: `npm i -g playwright && npx playwright install chromium`

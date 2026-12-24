@@ -78,6 +78,25 @@ ou, no render, `--dados dados.json`.
 | os mesmos 13, 8 em paralelo | 44,0 s (piorou: mais nem sempre é melhor, por isso se mede) |
 | cortador, teste controlado | saíram a frase "errei, de novo" e a tomada anterior; ficou a última tomada |
 
+## O que vem no kit
+
+Este kit serve para você colocar gráficos animados com a sua cara nos vídeos e tirar pausas e erros que você avisou na fala, com a ajuda da IA que você já usa. Para isso, você recebe:
+
+**As peças principais**
+
+- **[13 gráficos animados](biblioteca/modelos)**: mostram números, barras, passos, linha do tempo, antes e depois e mais, com os seus textos no lugar dos exemplos.
+- **[Aba de estilos](estilos.html)**: muda cor, fundo, cartão e fonte de todos os gráficos juntos e copia a sua escolha para você colar no kit.
+- **[Motor dos gráficos](biblioteca/motor.js)**: calcula cada instante da animação e aplica o seu estilo e os seus dados em todos os modelos.
+- **[Renderizador](ferramentas/renderizar.mjs)**: transforma os gráficos em vídeos Full HD, vários ao mesmo tempo, ou só em imagens para conferir. Usa Node e ffmpeg.
+- **[Cortador de gravação](ferramentas/cortar.py)**: tira pausas e, com legenda, falas marcadas por “errei” e algumas repetições. Não acha outros erros. Usa Python e ffmpeg.
+- **[6 pedidos prontos para a IA](prompts)**: guiam a IA: recriar um estilo, variar, criar mais gráficos, editar o vídeo, guardar o método e ganhar tempo.
+
+**O que vem junto**
+
+- **[Manual de construção](PLAYBOOK.md)**: ensina a montar o kit da pasta vazia, com pedidos para a IA, testes de conferência e erros comuns.
+- **[Onde gerar os vídeos](docs/ONDE-RENDERIZAR.md)**: compara seu computador, nuvem paga por segundo e servidor alugado, e traz um pedido para a IA estimar os custos.
+- **[Como virar trabalho](docs/GANHAR-DINHEIRO.md)**: apresenta três caminhos para trabalhar com edição e explica o que tende a durar, sem prometer ganho.
+
 ## Instalação técnica
 
 - Node 18+ e Playwright: `npm i -g playwright && npx playwright install chromium`

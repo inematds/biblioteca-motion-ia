@@ -78,6 +78,25 @@ or, at render time, `--dados dados.json`.
 | the same 13, 8 in parallel | 44.0 s (worse: more isn't always better, which is why we measure) |
 | cutter, controlled test | the phrase "errei, de novo" and the previous take were removed; the last take was kept |
 
+## What’s in the kit
+
+This kit helps you add animated graphics that look like you to your videos and cut pauses and mistakes you flag out loud, with help from the AI you already use. Here’s what you get:
+
+**The main pieces**
+
+- **[13 animated graphics](biblioteca/modelos)**: show numbers, bars, steps, timelines, before and after comparisons, and more, with your text in place of the examples.
+- **[Styles tab](estilos.html)**: changes the colors, backgrounds, cards, and fonts across all graphics at once and copies your choices so you can paste them into the kit.
+- **[Graphics engine](biblioteca/motor.js)**: calculates how the animation looks at each moment and applies your style and data to every template.
+- **[Renderer](ferramentas/renderizar.mjs)**: turns several graphics into Full HD videos at once or exports still images for review. It uses Node and FFmpeg.
+- **[Recording cutter](ferramentas/cortar.py)**: removes pauses and uses captions to cut takes you flag by saying “I messed up” and some repeated lines. It cannot detect other mistakes. It uses Python and FFmpeg.
+- **[6 ready-made prompts for the AI](prompts)**: guide the AI through recreating a style, showing variations, creating more graphics, editing the video, saving the method, and speeding up the process.
+
+**What else is included**
+
+- **[Build guide (in Portuguese)](PLAYBOOK.md)**: shows you how to build the kit from an empty folder, with prompts for the AI, tests to check your work, and common mistakes.
+- **[Where to render your videos (in Portuguese)](docs/ONDE-RENDERIZAR.md)**: compares your computer, cloud computing billed by the second, and a rented server, and includes a prompt the AI can use to estimate costs.
+- **[How to turn editing into paid work (in Portuguese)](docs/GANHAR-DINHEIRO.md)**: lays out three ways to work in video editing and explains which opportunities tend to last, without promising earnings.
+
 ## Technical installation
 
 - Node 18+ and Playwright: `npm i -g playwright && npx playwright install chromium`
